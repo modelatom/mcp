@@ -1,0 +1,37 @@
+{
+  "_comment": "字段说明（凭据不随网关源码包分发，2026-12-19 收敛）：部署到目标机后，把本机真实的 config.json（含 quark_api.node_token）与 keys/ 放到同目录，或用环境变量 MODELATOM_MCP_CONFIG 指向外部配置路径，再启动 server.py。",
+  "_comment_quark": "quark_api.base 指向中间服务 BFF；node_id/node_token 来自自助入网（quark_enroll）；insecure_tls 仅内网自签使用。",
+  "_comment_temp": "temp_api 为中间服务临时 SSH 通道（>100MB 文件不走中继，见 QUARK.md §4.9）。",
+  "default_user": "atomops",
+  "connect_timeout_s": 12,
+  "allow_agent": false,
+  "key_file": "keys/mcp_id_ed25519",
+  "file_port": 18488,
+  "hosts": {},
+  "temp_api": {
+    "base": "https://<middle-host>:18095",
+    "token": "<TEMP_API_TOKEN>",
+    "requester": "mid-mcp",
+    "ttl_s": 300,
+    "bytes_limit": 524288000,
+    "insecure_tls": true
+  },
+  "quark_api": {
+    "base": "https://<middle-host>:8453",
+    "node_id": "<NODE_ID>",
+    "node_token": "<NODE_TOKEN>",
+    "insecure_tls": true
+  },
+  "platform": {
+    "base": "https://<平台地址>:8453",
+    "startup_token": "<平台下发的启动Token>",
+    "ca": "",
+    "insecure_tls": true
+  },
+  "auth": {
+    "_comment": "MCP 登录（可选自动登录）。mid_base=中间服务；平台会话=同名账号登录（夸克权限需要）",
+    "mid_base": "https://ai.modelatom.cn",
+    "username": "",
+    "password": ""
+  }
+}\n
